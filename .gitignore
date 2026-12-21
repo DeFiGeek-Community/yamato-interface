@@ -30,3 +30,7 @@ memo
 /src/infrastructures/abis/types
 /cypress/videos
 /cypress/screenshots
+
+# Optional React 18 funding bundle
+/funding/node_modules
+/public/pledge-funding.js*

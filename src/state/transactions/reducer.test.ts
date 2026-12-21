@@ -52,9 +52,8 @@ describe('transaction reducer', () => {
           hash: '0x0',
           from: 'abc',
           info: {
-            type: TransactionType.APPROVAL,
-            tokenAddress: 'abc',
-            spender: 'def',
+            type: TransactionType.DEPOSIT,
+            value: 0.1,
           },
         })
       );
@@ -67,9 +66,8 @@ describe('transaction reducer', () => {
       expect(tx?.from).toEqual('abc');
       expect(tx?.addedTime).toBeGreaterThanOrEqual(beforeTime);
       expect(tx?.info).toEqual({
-        type: TransactionType.APPROVAL,
-        tokenAddress: 'abc',
-        spender: 'def',
+        type: TransactionType.DEPOSIT,
+        value: 0.1,
       });
     });
   });
@@ -100,9 +98,8 @@ describe('transaction reducer', () => {
           hash: '0x0',
           chainId: 4,
           info: {
-            type: TransactionType.APPROVAL,
-            spender: '0x0',
-            tokenAddress: '0x0',
+            type: TransactionType.DEPOSIT,
+            value: 0.1,
           },
           from: '0x0',
         })
@@ -156,9 +153,8 @@ describe('transaction reducer', () => {
           hash: '0x0',
           chainId: 4,
           info: {
-            type: TransactionType.APPROVAL,
-            spender: '0x0',
-            tokenAddress: '0x0',
+            type: TransactionType.DEPOSIT,
+            value: 0.1,
           },
           from: '0x0',
         })
@@ -179,9 +175,8 @@ describe('transaction reducer', () => {
           hash: '0x0',
           chainId: 4,
           info: {
-            type: TransactionType.APPROVAL,
-            spender: '0x0',
-            tokenAddress: '0x0',
+            type: TransactionType.DEPOSIT,
+            value: 0.1,
           },
           from: '0x0',
         })
@@ -212,9 +207,8 @@ describe('transaction reducer', () => {
           chainId: 1,
           hash: '0x0',
           info: {
-            type: TransactionType.APPROVAL,
-            spender: 'abc',
-            tokenAddress: 'def',
+            type: TransactionType.DEPOSIT,
+            value: 0.1,
           },
           from: 'abc',
         })
@@ -224,9 +218,8 @@ describe('transaction reducer', () => {
           chainId: 4,
           hash: '0x1',
           info: {
-            type: TransactionType.APPROVAL,
-            spender: 'abc',
-            tokenAddress: 'def',
+            type: TransactionType.DEPOSIT,
+            value: 0.1,
           },
           from: 'abc',
         })
