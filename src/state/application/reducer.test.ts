@@ -15,6 +15,7 @@ describe('application reducer', () => {
     store = createStore(reducer, {
       chainId: null,
       chainConnectivityWarning: false,
+      implements3085: false,
       blockNumber: {
         [1]: 3,
       },

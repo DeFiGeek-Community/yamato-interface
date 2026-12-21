@@ -57,7 +57,8 @@ export const ItemTitleForPledge = styled.label<{
   line-height: 1.6rem;
   white-space: normal;
   overflow: hidden;
-  text-overflow: ellipsis;`;
+  text-overflow: ellipsis;
+`;
 
 export const ItemTitleForInfographics = styled.label<{
   marginTop?: number;
