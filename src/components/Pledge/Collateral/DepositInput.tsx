@@ -1,4 +1,5 @@
 import {
+  Button,
   FormControl,
   FormErrorMessage,
   HStack,
@@ -18,13 +19,15 @@ import {
   formatPrice,
 } from '../../../utils/prices';
 import { CustomButton, CustomFormLabel, CustomInput } from '../../CommonItem';
+import FundedDeposit from './FundedDeposit';
 
 type Props = { collateral: number; debt: number; rateOfEthJpy: number };
 
 export default function DepositInput(props: Props) {
   const { collateral, debt, rateOfEthJpy } = props;
 
-  const { account } = useActiveWeb3React();
+  const { account, chainId } = useActiveWeb3React();
+  const [fundingOwner, setFundingOwner] = useState<string>();
   const { callback } = useDepositCallback();
   const { eth } = useWalletState();
 
@@ -94,6 +97,16 @@ export default function DepositInput(props: Props) {
     [t, callback]
   );
 
+  const canFund =
+    process.env.REACT_APP_ENABLE_PLEDGE_FUNDING === 'true' &&
+    account &&
+    (chainId === 1 || chainId === 42161);
+  if (canFund && fundingOwner === account) {
+    return (
+      <FundedDeposit key={account} close={() => setFundingOwner(undefined)} />
+    );
+  }
+
   return (
     <Formik
       initialValues={{ deposit: '' as number | '' }}
@@ -150,6 +163,19 @@ export default function DepositInput(props: Props) {
                 } ${YAMATO_SYMBOL.COLLATERAL}`}
               />
             </VStack>
+            {canFund && account && (
+              <Button
+                type="button"
+                variant="link"
+                isDisabled={formikProps.isSubmitting}
+                onClick={() => {
+                  setDeposit('');
+                  setFundingOwner(account);
+                }}
+              >
+                {t('pledge.collateral.fundFromArbitrum')}
+              </Button>
+            )}
             {deposit && deposit > 0 && (
               <VStack spacing={2} align="start">
                 <CustomFormLabel

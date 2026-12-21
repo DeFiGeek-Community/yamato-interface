@@ -20,6 +20,9 @@
     "svg:gen": "svgr ./src/assets/svg/sources --out-dir ./src/components/svgs && yarn format",
     "eject": "react-scripts eject"
   },
+  "resolutions": {
+    "**/eth-sig-util/ethereumjs-abi": "0.6.8"
+  },
   "dependencies": {
     "@chakra-ui/icons": "^1.1.1",
     "@chakra-ui/react": "^1.6.5",
